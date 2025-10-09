@@ -17,11 +17,9 @@
         
       @media (max-width:780px){
         .container{
-            grid-template-columns: auto;
+            grid-template-columns: auto  !important;
         }
-        .container2{
-            grid-template-columns: auto;
-        }
+        
       }
     </style>
 </head>
@@ -54,19 +52,19 @@
     <main class="mt-5 pt-1 " style="height: 1vh;">       
         <div class="d-flex flex-column justify-content-center align-items-center bg-secondary py-1 " style="height: 95vh">
             <h1 class="mb-5">ADD PROJECT</h1>
-            <form class="d-flex flex-column col-11 col-md-8 col-lg-6  m-0 p-0" id="projectForms" >
+            <form class="d-flex flex-column col-11 col-md-8 col-lg-6  m-0 p-0" >
                 <div class="p-1">
                     <label for="projectName" class="form-label">Project Name</label>
-                    <input type="text" class="form-control shadow-sm" id="projectName" key="projectName">
+                    <input type="text" class="form-control shadow-sm" id="projectName" name="projectName">
                 </div>
                 <div class="d-flex flex-row gap-0 w-100 input-row mb-3">
                     <div class="p-1 ">
                         <label for="inputStartDate" class="form-label">Start Date</label>
-                        <input type="date" class="form-control w-100 shadow-sm" id="inputStartDate" aria-describedby="inputGroup-sizing-lg" key="startDate">
+                        <input type="date" class="form-control w-100 shadow-sm" id="inputStartDate" aria-describedby="inputGroup-sizing-lg" name="startDate">
                     </div>
                     <div class="p-1">
                         <label for="inputEndDate" class="form-label">End Date</label>
-                        <input type="date" class="form-control w-100 shadow-sm" id="inputEndDate" aria-describedby="inputGroup-sizing-lg" key="endDate">
+                        <input type="date" class="form-control w-100 shadow-sm" id="inputEndDate" aria-describedby="inputGroup-sizing-lg" name="endDate">
                     </div>
                 </div>
                 
@@ -76,28 +74,30 @@
                        <textarea class="form-control shadow-sm" id="Textarea" rows="3" key="deskripsi"></textarea>
                     </div>
                 </div>
-                <div class="row row-cols-2 p-3 ">
+                <div>
+                    <label for="">Technologies</label>
+                </div>
+                <div class="row row-cols-2 p-3 ">                   
                     <div class="form-check my-1">
-                      <input class="form-check-input shadow" type="checkbox" value="Node Js" id="node" value="Node Js" key="technologies" checked >
+                      <input class="form-check-input shadow" type="checkbox" id="node" value="node" name="technologies" checked >
                       <label class="form-check-label" for="node">
                         Node Js
                       </label>
                     </div>
                     <div class="form-check my-1">
-                      <input class="form-check-input shadow" type="checkbox" value="React Js" id="react" value="React Js" key="technologies" checked>
+                      <input class="form-check-input shadow" type="checkbox"  id="react" value="react" name="technologies" checked >
                       <label class="form-check-label" for="react">
                         React Js
                       </label>
                     </div>
                     <div class="form-check my-1">
-                      <input class="form-check-input shadow" type="checkbox" value="Next Js" id="next" value="Next Js" key="technologies" checked>
-                      <label class="form-check-label" for="next">
-                        Next Js
+                      <input class="form-check-input shadow" type="checkbox"  id="SQL" value="sql" name="technologies" checked>
+                      <label class="form-check-label" for="SQL">
+                        SQL
                       </label>
                     </div>
                     <div class="form-check my-1">
-                      <input class="form-check-input shadow" type="checkbox" value="Typescript" id="Typescript"
-                      value="Typescript" key="technologies" checked>
+                      <input class="form-check-input shadow" type="checkbox"  id="Typescript" value="typescript" name="technologies" checked>
                       <label class="form-check-label" for="Typescript">
                         Typescript
                       </label>
@@ -105,10 +105,10 @@
                 </div>
                 <div class="mb-3 p-1 w-100">
                     <label for="formFileMultiple" class="form-label">Upload Image</label>
-                    <input class="form-control w-100 shadow-sm" type="file" id="formFileMultiple" multiple aria-describedby="inputGroup-sizing-lg" key="technologies">
+                    <input class="form-control w-100 shadow-sm" type="file" id="formFile" aria-describedby="inputGroup-sizing-lg" key="image">
                 </div>
                 <div class="col-auto d-flex justify-content-end p-1">
-                  <button type="submit" class="btn btn-dark mb-3 rounded-pill" onclick="getValue()">Submit</button>
+                  <button type="submit" class="btn btn-dark mb-3 rounded-pill" >Submit</button>
                 </div>
 
             </form>
@@ -116,28 +116,8 @@
         <div class="d-flex flex-column justify-content-center align-items-center py-5 row-12 ">
             <h1>PROJECT</h1>
 <!--card project start-->
-            <div class="container" style=" display: grid;grid-gap:10px;grid-template-columns: auto auto;" >
-                <div class="card p-2 shadow" style="width: 18rem;" id="cardContainer">
-                  <img src="" class="card-img-top rounded  " alt="card-image"  id="cardImage" >
-                  <div class="card-body">
-                    <div style="display: flex; flex-direction: row;align-items: center;">
-                      <h5 class="card-title" id="title" style="font-weight: bold;" ><h5 id="launching" style="font-weight: bold;"></h5></h5>
-                    </div>
-                    <p id="durasi" class="text-body-tertiary fst-italic"></p>
-                    <div>
-                      <p class="card-text" id="cardDescription" style="display: -webkit-box;-webkit-line-clamp: 4;-webkit-box-orient: vertical;overflow: hidden;text-overflow: ellipsis;"></p>
-                      <a href="/detailproject.html" style="text-decoration: none; font-style: italic;">more...</a>
-                    </div>
-                
-                  </div>
-                  <div id="technologiesContainer" class="m-3">
-                  </div>
-                  <div class="card-body col-12 d-flex justify-content-center flex-row gap-1">
-                    <button class="col-6 text-bg-dark rounded">edit</button>
-                    <button class="col-6 text-bg-dark rounded">delete</button>
-                  </div>    
-                </div>
-                <div id="container2" style="display: grid;grid-gap: 10px;grid-template-columns: auto auto auto;"></div>
+            <div class="container" style=" display: grid;gap: 10px; grid-template-columns: auto auto auto auto ;align-items: center;justify-content: center;" >
+                        
             </div>
             
 <!--card project end-->

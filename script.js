@@ -11,11 +11,3 @@ function showMenu(){
    
    
 }
-let projectNameValue=document.getElementById('projectName')
-let forms = document.getElementById('projectForms')
-forms.addEventListener('submit',function(e){
-     e.preventDefault()
-     const currentProjectNameValue = projectNameValue.value
-     
-     console.log(currentProjectNameValue)
-})
